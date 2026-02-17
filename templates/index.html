@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Números Mega-Sena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-dice fa-2x"></i>
+                <h1>Gerador Mega-Sena</h1>
+            </div>
+            <p class="subtitle">Gere seus números da sorte de forma rápida e fácil!</p>
+        </header>
+
+        <main>
+            <div class="content-wrapper">
+                <!-- Painel Principal -->
+                <div class="main-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-magic"></i> Gerador de Números</h2>
+                        <div class="controls">
+                            <button id="btnGerar" class="btn-primary">
+                                <i class="fas fa-bolt"></i> Gerar Números
+                            </button>
+                            <div class="quantidade">
+                                <label for="quantidade">Qtd:</label>
+                                <select id="quantidade">
+                                    <option value="1">1 jogo</option>
+                                    <option value="2">2 jogos</option>
+                                    <option value="3">3 jogos</option>
+                                    <option value="5">5 jogos</option>
+                                    <option value="10">10 jogos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultados -->
+                    <div class="resultados-container" id="resultados">
+                        <div class="placeholder">
+                            <i class="fas fa-star fa-3x"></i>
+                            <p>Clique em "Gerar Números" para começar!</p>
+                        </div>
+                    </div>
+
+                    <!-- Estatísticas -->
+                    <div class="estatisticas" id="estatisticas">
+                        <h3><i class="fas fa-chart-bar"></i> Estatísticas</h3>
+                        <div class="stats-content">
+                            <p>Gere números para ver estatísticas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel Lateral -->
+                <div class="sidebar">
+                    <!-- Modos de Geração -->
+                    <div class="card">
+                        <h3><i class="fas fa-cogs"></i> Modos de Geração</h3>
+                        <div class="modos">
+                            <button class="btn-secondary" id="btnMaisSorteados">
+                                <i class="fas fa-arrow-up"></i> Mais Sorteados
+                            </button>
+                            <button class="btn-secondary" id="btnMenosSorteados">
+                                <i class="fas fa-arrow-down"></i> Menos Sorteados
+                            </button>
+                            <button class="btn-secondary" id="btnPersonalizado">
+                                <i class="fas fa-sliders-h"></i> Personalizado
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Personalizado -->
+                    <div class="card personalizado" id="painelPersonalizado" style="display: none;">
+                        <h3><i class="fas fa-edit"></i> Configuração</h3>
+                        <div class="form-group">
+                            <label>Incluir números (separados por vírgula):</label>
+                            <input type="text" id="incluirNumeros" placeholder="Ex: 7, 13, 42">
+                        </div>
+                        <div class="form-group">
+                            <label>Excluir números (separados por vírgula):</label>
+                            <input type="text" id="excluirNumeros" placeholder="Ex: 1, 2, 3">
+                        </div>
+                        <button class="btn-primary" id="btnGerarPersonalizado">
+                            <i class="fas fa-check"></i> Gerar Personalizado
+                        </button>
+                    </div>
+
+                    <!-- Histórico -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Histórico</h3>
+                            <button class="btn-small" id="btnLimparHistorico" title="Limpar histórico">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="historico-list" id="historicoLista">
+                            <p class="empty">Nenhum jogo gerado ainda</p>
+                        </div>
+                    </div>
+
+                    <!-- Dicas -->
+                    <div class="card">
+                        <h3><i class="fas fa-lightbulb"></i> Dicas</h3>
+                        <ul class="dicas">
+                            <li><i class="fas fa-check-circle"></i> Os números são sempre únicos</li>
+                            <li><i class="fas fa-check-circle"></i> Ordenados automaticamente</li>
+                            <li><i class="fas fa-check-circle"></i> Use o modo personalizado para estratégias</li>
+                            <li><i class="fas fa-check-circle"></i> Acompanhe suas estatísticas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2024 Gerador Mega-Sena | Desenvolvido com <i class="fas fa-heart"></i> para amantes de loterias</p>
+            <p class="disclaimer">Este é um gerador para fins de entretenimento. As chances de ganhar na Mega-Sena são de 1 em 50.063.860.</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Resultados -->
+    <div class="modal" id="modalResultado">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> Números Gerados!</h2>
+                <button class="btn-close" id="btnFecharModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo dinâmico -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btnCopiar">
+                    <i class="far fa-copy"></i> Copiar Números
+                </button>
+                <button class="btn-primary" id="btnNovoJogo">
+                    <i class="fas fa-redo"></i> Novo Jogo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
